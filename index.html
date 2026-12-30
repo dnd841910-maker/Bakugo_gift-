@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DYNAMIGHT GIFT | تحدي باكوغو الصوتي</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --card: #15151b;
+      --orange: #ff5500;
+      --yellow: #ffd000;
+      --olive: #3d4f38;
+      --text: #f5f5f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .bg-x {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.12;
+      background:
+        linear-gradient(45deg, transparent 44%, var(--orange) 44%, var(--orange) 56%, transparent 56%),
+        linear-gradient(-45deg, transparent 44%, var(--orange) 44%, var(--orange) 56%, transparent 56%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 3px solid var(--orange);
+      border-top: 8px solid var(--yellow);
+      padding: 28px;
+      clip-path: polygon(4% 0, 100% 0, 100% 96%, 96% 100%, 0 100%, 0 4%);
+      box-shadow: 0 0 35px rgba(255, 85, 0, 0.25);
+      text-align: center;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--yellow);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px var(--orange);
+    }
+
+    h1 { font-size: 1.7rem; margin-bottom: 12px; font-weight: 900; }
+    p.sub { color: #bbb; font-size: 0.98rem; margin-bottom: 20px; }
+
+    .field { text-align: right; margin-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--yellow); font-size: 0.95rem; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background: #0e0e12;
+      border: 2px solid #2c2c36;
+      color: #fff;
+      padding: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--orange); }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(45deg, var(--orange), var(--yellow));
+      color: #000;
+      border: none;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      clip-path: polygon(4% 0, 100% 0, 96% 100%, 0% 100%);
+      transition: transform 0.15s, box-shadow 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn:hover { transform: scale(1.02); box-shadow: 0 0 20px var(--orange); }
+
+    .link-box {
+      margin-top: 18px;
+      background: #0c0c10;
+      border: 2px dashed var(--yellow);
+      padding: 12px;
+      display: none;
+    }
+
+    .link-box input { font-size: 0.85rem; direction: ltr; margin-bottom: 8px; }
+
+    .bakugo-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--orange);
+      object-fit: cover;
+      margin: 0 auto 10px;
+      display: block;
+      box-shadow: 0 0 20px rgba(255, 85, 0, 0.5);
+    }
+
+    .speech {
+      background: var(--olive);
+      color: #fff;
+      padding: 10px 14px;
+      border-right: 4px solid var(--yellow);
+      font-weight: 700;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      background: #0c0c10;
+      border: 2px solid #2e2e38;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    .target {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--yellow), var(--orange));
+      border: 3px solid #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.7rem;
+      cursor: pointer;
+      box-shadow: 0 0 18px var(--orange);
+      transition: transform 0.08s;
+    }
+
+    .target:active { transform: scale(0.85); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 18px;
+      background: #1f1f27;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid #333;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      transition: width 0.2s;
+    }
+
+    .gift-card {
+      background: #101015;
+      border: 2px solid var(--yellow);
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    .gift-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border: 3px solid var(--orange);
+      margin-bottom: 14px;
+      border-radius: 6px;
+    }
+
+    .gift-msg { font-size: 1.15rem; line-height: 1.7; white-space: pre-wrap; color: #fff; }
+    .from-tag { margin-top: 12px; color: var(--yellow); font-weight: 900; }
+    .hidden { display: none; }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0,0); }
+      25% { transform: translate(-7px, 5px); }
+      50% { transform: translate(7px, -5px); }
+      75% { transform: translate(-5px, -4px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+  </style>
+</head>
+<body>
+  <div class="bg-x"></div>
+
+  <!-- ملفات الصوت (توضع بجانب ملف index.html) -->
+  <audio id="mha-opening" src="mha-opening.mp3" loop></audio>
+  <audio id="voice-1" src="bakugo-1.mp3"></audio>
+  <audio id="voice-2" src="bakugo-2.mp3"></audio>
+  <audio id="voice-3" src="bakugo-3.mp3"></audio>
+  <audio id="voice-win" src="bakugo-win.mp3"></audio>
+
+  <div class="container" id="app">
+    <div class="logo">DYNAMIGHT // GIFT</div>
+
+    <!-- الشاشة 1: إنشاء الرسالة والرابط -->
+    <div id="create-view">
+      <h1>أرسل هدية بتحدي باكوغو 💥</h1>
+      <p class="sub">اكتب رسالتك وأضف صورة، وسيخوض صديقك تحدياً صوتياً مع باكوغو ليفتح هديتك!</p>
+
+      <div class="field">
+        <label>اسمك (المرسل):</label>
+        <input type="text" id="sender" placeholder="مثال: أحمد" />
+      </div>
+
+      <div class="field">
+        <label>رسالتك السرية:</label>
+        <textarea id="message" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>رابط الصورة (اختياري):</label>
+        <input type="text" id="img-url" placeholder="https://example.com" />
+      </div>
+
+      <button class="btn" onclick="generateLink()">إنشاء رابط الهدية 🔥</button>
+
+      <div class="link-box" id="link-box">
+        <label>انسخ الرابط وأرسله لمن تحب:</label>
+        <input type="text" id="share-url" readonly />
+        <button class="btn" onclick="copyLink()">نسخ الرابط 📋</button>
+      </div>
+    </div>
+
+    <!-- الشاشة 2: الميني جيم مع باكوغو -->
+    <div id="game-view" class="hidden">
+      <img src="bakugo.jpg" alt="Bakugo" class="bakugo-avatar" onerror="this.src='https://placehold.co'" />
+      <div class="speech" id="bakugo-line">"اسمع يا هذا! لن تحصل على هذه الهدية إلا إذا فجّرت 10 قنابل أسرع مني!"</div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div style="margin-bottom:10px; font-weight:700;">النتيجة: <span id="score">0</span> / 10</div>
+
+      <div class="arena" id="arena">
+        <div class="target" id="target" onclick="hitTarget()">💥</div>
+      </div>
+    </div>
+
+    <!-- الشاشة 3: فتح الهدية بعد الفوز -->
+    <div id="gift-view" class="hidden">
+      <h1>انتصار ساحق! 🏆💥</h1>
+      <div class="speech">"تشش... لست سيئاً كما ظننت. خذ هديتك وانصرف!"</div>
+
+      <div class="gift-card">
+        <img id="final-img" class="gift-img hidden" alt="هدية" />
+        <div class="gift-msg" id="final-msg"></div>
+        <div class="from-tag" id="final-sender"></div>
+      </div>
+
+      <button class="btn" style="margin-top:18px;" onclick="resetToCreate()">اصنع رسالة جديدة ✨</button>
+    </div>
+  </div>
+
+  <script>
+    const bakugoLines = [
+      { text: '"أسرع! هل تسمي هذه سرعة؟! (SHINE!!)"', audioId: 'voice-1' },
+      { text: '"لا تتباطأ وإلا سأفجرها قبلك!"', audioId: 'voice-2' },
+      { text: '"HOWITZER IMPACT!! تابع الضغط!"', audioId: 'voice-3' },
+      { text: '"اقتربت من الفوز، لا تستسلم الآن!"', audioId: 'voice-1' }
+    ];
+
+    let score = 0;
+    const maxScore = 10;
+    let moveTimer = null;
+    let audioCtx = null;
+
+    // توليد صوت انفجار حقيقي برمجياً بدون الحاجة لملف خارجي
+    function playExplosionSound() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const bufferSize = audioCtx.sampleRate * 0.35;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.08));
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(650, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(60, audioCtx.currentTime + 0.35);
+
+        noise.connect(filter);
+        filter.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    // تشغيل مقطع صوتي بأمان (بدون خطأ إذا لم يكن الملف موجوداً)
+    function playAudioSafe(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.currentTime = 0;
+        el.play().catch(() => {});
+      }
+    }
+
+    function encodeData(obj) {
+      return btoa(encodeURIComponent(JSON.stringify(obj)));
+    }
+
+    function decodeData(str) {
+      return JSON.parse(decodeURIComponent(atob(str)));
+    }
+
+    function generateLink() {
+      const sender = document.getElementById('sender').value.trim() || 'مجهول';
+      const message = document.getElementById('message').value.trim();
+      const img = document.getElementById('img-url').value.trim();
+
+      if (!message) {
+        alert('اكتب الرسالة أولاً!');
+        return;
+      }
+
+      const payload = encodeData({ s: sender, m: message, i: img });
+      const baseUrl = window.location.origin + window.location.pathname;
+      const fullUrl = `${baseUrl}#gift=${payload}`;
+
+      document.getElementById('share-url').value = fullUrl;
+      document.getElementById('link-box').style.display = 'block';
+    }
+
+    function copyLink() {
+      const input = document.getElementById('share-url');
+      input.select();
+      document.execCommand('copy');
+      alert('تم نسخ الرابط! أرسله الآن 🔥');
+    }
+
+    function moveTarget() {
+      const arena = document.getElementById('arena');
+      const target = document.getElementById('target');
+      const maxX = arena.clientWidth - 70;
+      const maxY = arena.clientHeight - 70;
+      const x = Math.max(5, Math.floor(Math.random() * maxX));
+      const y = Math.max(5, Math.floor(Math.random() * maxY));
+      target.style.left = x + 'px';
+      target.style.top = y + 'px';
+    }
+
+    function hitTarget() {
+      score++;
+      document.getElementById('score').textContent = score;
+      document.getElementById('progress-bar').style.width = (score / maxScore * 100) + '%';
+
+      // تشغيل صوت الانفجار والاهتزاز
+      playExplosionSound();
+      const app = document.getElementById('app');
+      app.classList.remove('shake');
+      void app.offsetWidth;
+      app.classList.add('shake');
+
+      // تشغيل عبارة صوتية لباكوغو كل 3 ضربات
+      if (score % 3 === 1) {
+        const item = bakugoLines[Math.floor(Math.random() * bakugoLines.length)];
+        document.getElementById('bakugo-line').textContent = item.text;
+        playAudioSafe(item.audioId);
+      }
+
+      if (score >= maxScore) {
+        clearInterval(moveTimer);
+        unlockGift();
+      } else {
+        moveTarget();
+      }
+    }
+
+    let currentGift = null;
+
+    function unlockGift() {
+      document.getElementById('game-view').classList.add('hidden');
+      document.getElementById('gift-view').classList.remove('hidden');
+
+      // تشغيل صوت فوز باكوغو + أغنية البداية لأنمي بوكو نو هيرو
+      playAudioSafe('voice-win');
+      setTimeout(() => playAudioSafe('mha-opening'), 800);
+
+      document.getElementById('final-msg').textContent = currentGift.m;
+      document.getElementById('final-sender').textContent = `— من: ${currentGift.s}`;
+
+      const imgEl = document.getElementById('final-img');
+      if (currentGift.i) {
+        imgEl.src = currentGift.i;
+        imgEl.classList.remove('hidden');
+      }
+    }
+
+    function resetToCreate() {
+      window.location.hash = '';
+      window.location.reload();
+    }
+
+    window.onload = function () {
+      const hash = window.location.hash;
+      if (hash.startsWith('#gift=')) {
+        try {
+          const encoded = hash.replace('#gift=', '');
+          currentGift = decodeData(encoded);
+          document.getElementById('create-view').classList.add('hidden');
+          document.getElementById('game-view').classList.remove('hidden');
+          moveTarget();
+          moveTimer = setInterval(moveTarget, 1100);
+        } catch (e) {
+          alert('الرابط غير صالح!');
+        }
+      }
+    };
+  </script>
+</body>
+</html>
